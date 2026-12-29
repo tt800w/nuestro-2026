@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Para Tatiana · Nuestro Álbum 2026</title>
+  <meta name="description" content="Un pequeño álbum interactivo con mis momentos favoritos a tu lado, risas inevitables y sorpresas para ti ❤️" />
+
+  <!-- Ícono de pestaña (Favicon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>" />
+
+  <!-- Vista previa para WhatsApp, Instagram y redes (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pedro & Tatiana · 2026" />
+  <meta property="og:url" content="https://tt800w.github.io/nuestro-2026/" />
+  <meta property="og:title" content="✨ Para Tatiana · Nuestro Álbum 2026 ❤️" />
+  <meta property="og:description" content="Un pequeño álbum interactivo con mis momentos favoritos a tu lado, juegos y sorpresas para ti 💌" />
+  <meta property="og:image" content="https://tt800w.github.io/nuestro-2026/fotos/preview-whatsapp.jpg" />
+  <meta property="og:image:secure_url" content="https://tt800w.github.io/nuestro-2026/fotos/preview-whatsapp.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / Tarjeta grande -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="✨ Para Tatiana · Nuestro Álbum 2026 ❤️" />
+  <meta name="twitter:description" content="Un pequeño álbum interactivo con mis momentos favoritos a tu lado, juegos y sorpresas para ti 💌" />
+  <meta name="twitter:image" content="https://tt800w.github.io/nuestro-2026/fotos/preview-whatsapp.jpg" />
+  <!-- Tipografías Google Fonts: Manuscrita (Caveat), Editorial cálida (Fraunces) y Limpia (Nunito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Lienzo para lluvia de corazones, brillos y confeti -->
+  <canvas id="efectos-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra de navegación estilo marcadores de álbum -->
+  <header class="barra-navegacion">
+    <nav class="nav-capsula" aria-label="Secciones del álbum">
+      <a href="#inicio" class="nav-link activo">📖 Portada</a>
+      <a href="#nuestro-tiempo" class="nav-link">⏳ Tiempo Juntos</a>
+      <a href="#recuerdos" class="nav-link">📸 Recuerdos</a>
+      <a href="#trivia" class="nav-link">🎯 Trivia</a>
+      <a href="#sorpresas" class="nav-link">🎁 Rasca y Gana</a>
+      <a href="#carta" class="nav-link">💌 Carta</a>
+      <button type="button" id="btn-lluvia-amor" class="btn-lluvia-amor" title="¡Lanzar lluvia de amor!">
+        💖 Enviar Amor
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA DEL SCRAPBOOK -->
+    <section id="inicio" class="portada-hero">
+      <div class="contenedor">
+        <div class="libreta-portada">
+          <!-- Anillos superiores de cuaderno -->
+          <div class="espiral-cuaderno" aria-hidden="true">
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+            <span class="anillo-espiral"></span>
+          </div>
+
+          <!-- Stickers interactivos (lanzan brillitos/corazones al hacer clic) -->
+          <span class="sticker-flotante sticker-1" data-sticker="✨" title="¡Hazme clic!">✨</span>
+          <span class="sticker-flotante sticker-2" data-sticker="🥰" title="¡Hazme clic!">🥰</span>
+          <span class="sticker-flotante sticker-3" data-sticker="📸" title="¡Hazme clic!">📸</span>
+          <span class="sticker-flotante sticker-4" data-sticker="💌" title="¡Hazme clic!">💌</span>
+
+          <div id="insignia-nombres" class="nombres-insignia">
+            <span>Tú</span> ❤️ <span>Mi Amor</span>
+          </div>
+
+          <h1 id="titulo-album" class="titulo-principal">Nuestro 2026 Juntos</h1>
+          <p id="subtitulo-portada" class="subtitulo-portada">
+            Un pequeño álbum con mis momentos favoritos a tu lado.
+          </p>
+
+          <div class="acciones-portada">
+            <a href="#recuerdos" class="btn-primario">✨ Abrir nuestros recuerdos</a>
+            <a href="#sorpresas" class="btn-secundario">🎁 Ver cupones secretos</a>
+          </div>
+
+          <div id="nota-portada" class="nota-manuscrita-portada">
+            Pst... haz clic en las fotos para voltearlas 💌
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTADOR EN TIEMPO REAL + ESTADÍSTICAS EN POST-ITS -->
+    <section id="nuestro-tiempo" class="seccion-papel-alterno">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="etiqueta-recorte">Cada segundo cuenta</span>
+          <h2 class="titulo-seccion">Nuestra historia en números 🥰</h2>
+          <p class="subtitulo-seccion">
+            Desde que coincidimos, el reloj empezó a marcar mis días favoritos.
+          </p>
+        </div>
+
+        <div class="tarjeta-contador">
+          <div class="washi-tape washi-rosa" aria-hidden="true"></div>
+          <p id="etiqueta-contador" class="etiqueta-contador">Tiempo construyendo nuestra historia</p>
+          <div class="reloj-grid" aria-live="polite">
+            <div class="reloj-caja">
+              <span id="cnt-dias" class="reloj-numero">0</span>
+              <span class="reloj-unidad">Días</span>
+            </div>
+            <div class="reloj-caja">
+              <span id="cnt-horas" class="reloj-numero">00</span>
+              <span class="reloj-unidad">Horas</span>
+            </div>
+            <div class="reloj-caja">
+              <span id="cnt-minutos" class="reloj-numero">00</span>
+              <span class="reloj-unidad">Minutos</span>
+            </div>
+            <div class="reloj-caja">
+              <span id="cnt-segundos" class="reloj-numero">00</span>
+              <span class="reloj-unidad">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas adhesivas (Post-its) generadas desde datos.js -->
+        <div id="contenedor-estadisticas" class="estadisticas-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. LÍNEA DE TIEMPO INTERACTIVA (POLAROIDS 3D) -->
+    <section id="recuerdos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="etiqueta-recorte">Momentos inolvidables</span>
+          <h2 class="titulo-seccion">Nuestro Álbum Polaroid 📸</h2>
+          <p class="subtitulo-seccion">
+            Toca en cualquier foto Polaroid para darle la vuelta y leer la nota secreta detrás.
+          </p>
+        </div>
+
+        <!-- Filtros interactivos -->
+        <div class="filtros-recuerdos" role="tablist" aria-label="Filtrar recuerdos">
+          <button type="button" class="btn-filtro activo" data-filtro="todos">✨ Todos</button>
+          <button type="button" class="btn-filtro" data-filtro="citas">💑 Citas bonitas</button>
+          <button type="button" class="btn-filtro" data-filtro="aventuras">🚗 Aventuras</button>
+          <button type="button" class="btn-filtro" data-filtro="comida">🍰 Comida rica</button>
+        </div>
+
+        <!-- Galería de tarjetas Polaroid -->
+        <div id="galeria-polaroids" class="galeria-polaroids"></div>
+      </div>
+    </section>
+
+    <!-- 4. TRIVIA / MINI-JUEGO SOBRE USTEDES -->
+    <section id="trivia" class="seccion-papel-alterno">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="etiqueta-recorte">Mini-juego</span>
+          <h2 class="titulo-seccion">¿Cuánto recuerdas de nuestro año? 🎯</h2>
+          <p class="subtitulo-seccion">
+            Pon a prueba tu memoria (y nuestra complicidad) con esta pequeña trivia.
+          </p>
+        </div>
+
+        <div class="trivia-contenedor">
+          <div class="washi-tape washi-menta" aria-hidden="true"></div>
+          <div id="trivia-contenido"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RASCA Y GANA + CÁPSULAS SECRETAS -->
+    <section id="sorpresas">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="etiqueta-recorte">Regalitos para ti</span>
+          <h2 class="titulo-seccion">Rasca y Gana tus Cupones ✨</h2>
+          <p class="subtitulo-seccion">
+            Desliza tu dedo sobre la capa dorada para descubrir tus vales canjeables conmigo.
+          </p>
+        </div>
+
+        <div id="contenedor-cupones" class="cupones-grid"></div>
+
+        <!-- Cápsulas secretas ("Ábrelo cuando...") -->
+        <h3 class="titulo-subseccion">Sobrecitos Secretos 💌</h3>
+        <p class="subtitulo-subseccion">Haz clic en el sello de lacre para abrir cada mensaje cuando lo necesites.</p>
+        <div id="contenedor-sobres" class="sobres-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. CARTA FINAL -->
+    <section id="carta" class="seccion-papel-alterno">
+      <div class="contenedor">
+        <div class="hoja-carta-final">
+          <div class="washi-tape washi-lavanda" aria-hidden="true"></div>
+          <h2 id="carta-saludo" class="carta-saludo">Para mi persona favorita,</h2>
+          <div id="carta-cuerpo" class="carta-cuerpo"></div>
+          <div class="carta-firma-bloque">
+            <p id="carta-despedida" class="carta-despedida">Con todo mi corazón,</p>
+            <p id="carta-firma" class="carta-firma">Tu persona favorita ❤️</p>
+          </div>
+          <div class="carta-boton-final">
+            <button type="button" id="btn-celebrar-final" class="btn-primario">
+              🥂 ¡Brindar por todo lo que viene juntos!
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    Hecho con muchísimo amor especialmente para ti ❤️ · Nuestro Álbum 2026
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+📸 CARPETA PARA TUS FOTOS DEL ÁLBUM 📸
+
+¡Guarda aquí las fotos de ustedes dos! (Formatos recomendados: .jpg, .jpeg, .png, .webp)
+
+Ejemplo:
+1. Pon aquí una foto llamada: enero.jpg
+2. Abre el archivo "datos.js" (en la carpeta principal) con cualquier editor de texto o Bloc de notas.
+3. Busca el recuerdo correspondiente y escribe:
+   foto: "fotos/enero.jpg",
+4. Guarda y recarga la página en tu navegador. ¡Tu foto aparecerá automáticamente dentro del marco Polaroid!
+
